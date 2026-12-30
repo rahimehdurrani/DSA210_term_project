@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Private chat data
+raw/
+private/
+locations.csv
+*.zip
+_chat*.txt
+*.ipynb
+.DS_Store
