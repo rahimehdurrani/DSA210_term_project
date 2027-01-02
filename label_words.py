@@ -31,10 +31,10 @@ meray tera teri tere teray hamara hamari humein humari unka unki unke uska uski 
 kar karo karna karne karte kartay karti karta karke kardo kardi kardia kardiya karlo karlia karwa karunga karungi karenge
 kiya kiye raha rahi rahe rahay rha rhi rhe gaya gayi gaye gya gyi kuch kuchh kuchbhi bohot bohat bahut bht buhat boht phir phr
 abhi aur lekin magar wala wali walay walon bas chal chalo chalein theek thik theekhai kaise kesay kese kaisa kaisi kesa kesi
-kahan kidhar idhar udhar yahan wahan yahin wahin kaun kab jab tab kabhi sab sabko apna apni apne apnay ka ki kay ko se say
-bhi bhe toh tou jo jis jisko wo woh wohi yeh ye yehi ek iek aik dou teen pata pta patanahi dekho dekh dekha dekhna dekhlo
+kahan kidhar idhar udhar yahan wahan yahin wahin kaun kab jab tab kabhi sab sabko apna apni apne apnay ka ki kay ko say
+bhi bhe toh tou jo jis jisko wo woh wohi yeh yehi ek iek aik dou teen pata pta patanahi dekho dekh dekha dekhna dekhlo
 bol bolo bola boli bolna bolti bolta suno sun suna sahi sahih ghar khana khao khaya khani peena kal aaj paisay paise paisa
-pagal bewakoof ullu kutta kutti kamina kameeni gadha jaan jaldi jao ja jana jaa jaana jaati jata jaye ao aao aaja aja aya aayi
+pagal bewakoof ullu kutta kutti kamina kameeni gadha jaan jaldi jao ja jana jaa jaana jaati jata jaye aao aaja aja aya aayi
 aaya ayi aata aati aana ana aaye lagta lagti lagi laga lag lagao lagra lagraha lagrahi raat din subah shaam waqt log logon
 larka larki larkay larkiyan shaadi shadi dost dosti pyar dil zindagi duniya baat batao bata batana batein baatein bataya sath
 saath sirf zyada ziada zada thora thori thoray itna itni itne kitna kitni kitne utna jaise jesay jese aisa aise esay aisi waise
@@ -46,25 +46,32 @@ mar maar mara mari marja hasna rona ronay inshallah mashallah alhamdulillah asta
 walaikum assalam shukriya meherbani maaf mubarak eid iftar iftari sehri desi nani dadi khala phupho mamu chacha
 hum humne maine mainay tumne usne usnay unhon unhone kisi kisne kisko kis koi kyunkay warna phirse phirsay abhitak bari bara
 baray chota choti chotay lambi purana naya nayi sach jhoot jhooti sachi khush khushi udaas ghussa gussa
-mil jab kam ne din ab ke
+mil jab kam din ke
+jbh mien hei dou baki baaki weise waisay aisay choro jani dafa nazar dua haye kon ajao khud arey oye dono khair
+hojayega paas kaam masla naam nikal saal cheez agay kaisay houn bana bohut meine horaha hora saray poora ayega ayein
+karein peechay daal agaya sharam bhabi kharab subha bhej bhejo wale pait itnay gaari baje hoye keh kaha utha hogaye jee
+maza ganda maa kahin araha arahi bechari ajj chotu kha doodh paani zyaada shukar kasam ussay alhamdullilah astagfirullah
+ma ia na dhoom macha machao shakkar galat ghalat chapri chhapri cheapri kaafi dard pasand mushkil
 """.split())
-URDU -= {"bad", "say", "sun", "mar", "log", "ho", "ana", "mara", "dou", "api"}
+URDU -= {"bad", "say", "sun", "mar", "log", "ho", "ana", "mara", "api"}
 
 TURKISH = set("""
 tamam evet yok hayır hayir çok cok gel hocam hoca teşekkürler tesekkurler teşekkür tesekkur merhaba lütfen lutfen
-abi nasılsın nasilsin güzel guzel kolay gelsin günaydın gunaydin abla kanka değil degil şimdi simdi yarın yarin bugün
+abi oldu nasılsın nasilsin güzel guzel kolay gelsin günaydın gunaydin abla kanka değil degil şimdi simdi yarın yarin bugün
 bugun indirim yemekhane var bir iyi peki efendim buyurun afiyet olsun görüşürüz gorusuruz selam yurt aynen
 """.split()) - {"var", "bir", "yurt"}
 
 # exist in both Urdu and English; decided by the words around them
 AMBIGUOUS = set("""to is us in the so are me main hi he do ho say bad sun mar log her per par pe 
-teen tab lo jo kay q men man bus sir na dam bat ban app ha had bari pass""".split())
+teen tab lo jo kay q men man bus sir ab ye ne ao se le diya dam bat ban app ha had bari pass""".split())
 
 SLANG = set("""bec bc cuz idk omg wtf lol lmao lmfao tf rn tho smth ur ya bro bruh acc prob obv ngl tbh fr af deadass ok okok
 okay okk ik ikr ily btw imo istg nvm pls plz plss thx ty tysm wdym wya hbu gonna wanna gotta kinda sorta lemme gimme dunno
 yall alr abt sm sb msg pic pics insta snap u r n im ill ive id youre youll theyre theyll its thats whats hes shes theres
 dont didnt doesnt wont cant couldnt wouldnt shouldnt isnt wasnt arent werent hasnt havent hadnt aint yeah yea yep yup nah
-nope ugh ew oh ah aw aww hmm hm mhm uh um huh wow yay lowkey highkey vibe slay""".split())
+nope ugh ew oh ah aw aww hmm hm mhm uh um huh wow yay lowkey highkey vibe slay
+tomo rlly wth bday convo yk awh stfu idek itll fomo lmk goodluck shutup smol okie oki supp yess yest omw asf fkn smtn
+bussin baddie tiktok gpt""".split())
 
 WORD = re.compile(r"[^\W\d_]+(?:'[^\W\d_]+)?")
 LAUGH = re.compile(r"^(?:a?(?:ha|he|hah|ah){2,}h*a*|h+a+h+a*|k{3,}|x+d+|l+o+l+)$")
@@ -76,10 +83,11 @@ def clean(text):
 
 
 def variants(w):
-    """yaaaar -> yaaaar, yaar, yar"""
+    """yaaaar -> yaaaar, yaar, yar (most stretched first)"""
     out = [w]
     if re.search(r"(.)\1\1", w):
-        out += [re.sub(r"(.)\1{2,}", r"\1\1", w), re.sub(r"(.)\1{2,}", r"\1", w)]
+        out += [re.sub(r"(.)\1{2,}", r"\1\1", w), re.sub(r"(.)\1{2,}", r"\1", w),
+                re.sub(r"(.)\1+", r"\1", w)]
     return out
 
 
@@ -88,17 +96,17 @@ def base_label(w, names):
         return "name"
     if LAUGH.match(w):
         return "laugh"
-    vs = variants(w)
-    if any(v in AMBIGUOUS for v in vs):
-        return "?"
-    if any(v in URDU for v in vs):
-        return "ur"
-    if any(v in TURKISH for v in vs):
-        return "tr"
-    if any(v in SLANG or zipf_frequency(v, "en") >= 3.0 for v in vs):
-        return "en"
-    if re.search("[çğışöü]", w) and zipf_frequency(w, "tr") >= 3.0:
-        return "tr"
+    for v in variants(w):
+        if v in AMBIGUOUS:
+            return "?"
+        if v in URDU:
+            return "ur"
+        if v in TURKISH:
+            return "tr"
+        if v in SLANG or zipf_frequency(v, "en") >= 3.0:
+            return "en"
+        if re.search("[çğışöü]", v) and zipf_frequency(v, "tr") >= 3.0:
+            return "tr"
     return "unknown"
 
 
@@ -108,7 +116,10 @@ def label_message(words, names, cache):
     for i, lab in enumerate(labels):
         if lab == "?":
             near = Counter(labels[max(0, i - 2):i] + labels[i + 1:i + 3])
-            out[i] = "ur" if near["ur"] > near["en"] else "en"
+            if words[i] == "ne":                     # Urdu "usne kaha", Turkish "ne oldu"
+                out[i] = "tr" if near["tr"] > near["ur"] else "ur" if near["ur"] else "en"
+            else:
+                out[i] = "ur" if near["ur"] > near["en"] else "en"
     return out
 
 
